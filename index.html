@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fondos de Cuentos — Guía de Diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300..700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+:root,[data-theme="light"]{
+  --color-bg:#fdf8f3;--color-surface:#fff9f4;--color-surface-2:#fffcf9;
+  --color-surface-offset:#f5ede2;--color-surface-dynamic:#ecddd0;
+  --color-divider:#e0d3c5;--color-border:#d5c9bb;
+  --color-text:#2a1f14;--color-text-muted:#7a6a58;--color-text-faint:#b5a898;
+  --color-text-inverse:#fdf8f3;
+  --color-primary:#b05a1e;--color-primary-hover:#8c4213;--color-primary-active:#64300d;
+  --color-primary-highlight:#f0d9c5;
+  --color-accent:#2e7d5e;--color-accent-hover:#1f5c43;--color-accent-highlight:#c6e8d8;
+  --color-gold:#c99a00;--color-gold-highlight:#f5edd0;
+  --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;
+  --shadow-sm:0 1px 3px oklch(0.3 0.05 55/0.08);--shadow-md:0 4px 16px oklch(0.3 0.05 55/0.1);--shadow-lg:0 12px 36px oklch(0.3 0.05 55/0.14);
+  --transition:180ms cubic-bezier(0.16,1,0.3,1);
+  --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+  --text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+  --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+  --font-display:'Fraunces',Georgia,serif;--font-body:'DM Sans','Helvetica Neue',sans-serif;
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;
+  --space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;
+  --content-narrow:640px;--content-default:960px;--content-wide:1200px;
+}
+[data-theme="dark"]{
+  --color-bg:#1a1410;--color-surface:#201a14;--color-surface-2:#261e18;
+  --color-surface-offset:#1d1712;--color-surface-dynamic:#2e261e;
+  --color-divider:#352c22;--color-border:#433929;
+  --color-text:#e8ddd0;--color-text-muted:#8c7d6c;--color-text-faint:#5e5448;
+  --color-text-inverse:#1a1410;
+  --color-primary:#e07a42;--color-primary-hover:#f59054;--color-primary-active:#faa876;
+  --color-primary-highlight:#3d2a1a;
+  --color-accent:#4db88a;--color-accent-hover:#6ecba0;--color-accent-highlight:#1e3d30;
+  --color-gold:#e8b93a;--color-gold-highlight:#3d3010;
+  --shadow-sm:0 1px 3px oklch(0 0 0/.25);--shadow-md:0 4px 16px oklch(0 0 0/.35);--shadow-lg:0 12px 36px oklch(0 0 0/.45);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--color-bg:#1a1410;--color-surface:#201a14;--color-surface-2:#261e18;--color-surface-offset:#1d1712;--color-surface-dynamic:#2e261e;--color-divider:#352c22;--color-border:#433929;--color-text:#e8ddd0;--color-text-muted:#8c7d6c;--color-text-faint:#5e5448;--color-text-inverse:#1a1410;--color-primary:#e07a42;--color-primary-hover:#f59054;--color-primary-active:#faa876;--color-primary-highlight:#3d2a1a;--color-accent:#4db88a;--color-accent-hover:#6ecba0;--color-accent-highlight:#1e3d30;--color-gold:#e8b93a;--color-gold-highlight:#3d3010;--shadow-sm:0 1px 3px oklch(0 0 0/.25);--shadow-md:0 4px 16px oklch(0 0 0/.35);--shadow-lg:0 12px 36px oklch(0 0 0/.45);}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);line-height:1.65;transition:background var(--transition),color var(--transition)}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.15;text-wrap:balance}
+p,li{text-wrap:pretty;max-width:68ch}
+a,button,[role="button"]{transition:color var(--transition),background var(--transition),border-color var(--transition),box-shadow var(--transition),opacity var(--transition)}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit}
+ul[role="list"]{list-style:none}
+::selection{background:oklch(from var(--color-primary) l c h/.2);color:var(--color-text)}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.container{max-width:var(--content-default);margin-inline:auto;padding-inline:var(--space-6)}
+.skip-link{position:absolute;top:-100%;left:var(--space-4);background:var(--color-primary);color:var(--color-text-inverse);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:600;z-index:200;text-decoration:none}
+.skip-link:focus{top:var(--space-4)}
+header{position:sticky;top:0;z-index:100;background:oklch(from var(--color-bg) l c h/.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--color-divider)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:3.5rem;gap:var(--space-4)}
+.logo{display:flex;align-items:center;gap:var(--space-2);text-decoration:none;color:var(--color-text)}
+.logo-text{font-family:var(--font-display);font-size:var(--text-base);font-weight:700;letter-spacing:-.01em}
+.logo-text em{font-style:normal;color:var(--color-primary)}
+nav{display:flex;align-items:center;gap:var(--space-1)}
+.nav-link{font-size:var(--text-sm);font-weight:500;color:var(--color-text-muted);text-decoration:none;padding:var(--space-2) var(--space-3);border-radius:var(--radius-md)}
+.nav-link:hover{color:var(--color-text);background:var(--color-surface-offset)}
+.header-actions{display:flex;align-items:center;gap:var(--space-2)}
+.icon-btn{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border-radius:var(--radius-md);color:var(--color-text-muted)}
+.icon-btn:hover{background:var(--color-surface-offset);color:var(--color-text)}
+@media(max-width:640px){nav{display:none}}
+.hero{padding:clamp(var(--space-12),8vw,var(--space-20)) 0 clamp(var(--space-8),5vw,var(--space-16));overflow:hidden;position:relative}
+.hero-bg{position:absolute;inset:0;opacity:.055;background:repeating-linear-gradient(45deg,var(--color-primary) 0,var(--color-primary) 1px,transparent 1px,transparent 28px),repeating-linear-gradient(-45deg,var(--color-accent) 0,var(--color-accent) 1px,transparent 1px,transparent 28px)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12);align-items:center;position:relative}
+.hero-eyebrow{font-size:var(--text-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-primary);margin-bottom:var(--space-4)}
+.hero h1{font-size:var(--text-2xl);color:var(--color-text);margin-bottom:var(--space-6);font-weight:700;font-style:italic}
+.hero h1 em{font-style:normal;color:var(--color-primary)}
+.hero-desc{font-size:var(--text-base);color:var(--color-text-muted);margin-bottom:var(--space-8);line-height:1.75;max-width:48ch}
+.hero-ctas{display:flex;gap:var(--space-3);flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-6);background:var(--color-primary);color:var(--color-text-inverse);font-size:var(--text-sm);font-weight:600;border-radius:var(--radius-full);text-decoration:none}
+.btn-primary:hover{background:var(--color-primary-hover);box-shadow:var(--shadow-md)}
+.btn-secondary{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-6);background:transparent;border:1.5px solid var(--color-border);color:var(--color-text);font-size:var(--text-sm);font-weight:500;border-radius:var(--radius-full);text-decoration:none}
+.btn-secondary:hover{background:var(--color-surface-offset);border-color:var(--color-text-muted)}
+.hero-image-wrap{border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:1/1;position:relative}
+.hero-image-wrap img{width:100%;height:100%;object-fit:cover}
+.hero-badges{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-6)}
+.badge{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-1) var(--space-3);background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:var(--text-xs);color:var(--color-text-muted);font-weight:500}
+.badge-dot{width:.45rem;height:.45rem;border-radius:50%;flex-shrink:0}
+@media(max-width:700px){.hero-grid{grid-template-columns:1fr}.hero-image-wrap{order:-1;max-width:280px;margin-inline:auto}}
+.section{padding:clamp(var(--space-12),6vw,var(--space-20)) 0}
+.section-label{font-size:var(--text-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-primary);margin-bottom:var(--space-3)}
+.section-title{font-size:var(--text-xl);font-weight:700;margin-bottom:var(--space-4)}
+.section-sub{color:var(--color-text-muted);font-size:var(--text-base);max-width:54ch;line-height:1.75;margin-bottom:var(--space-10)}
+.divider{height:1px;background:var(--color-divider);border:none}
+.objetivo-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-10);box-shadow:var(--shadow-md);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-10);align-items:start}
+.objetivo-icon{width:3rem;height:3rem;border-radius:var(--radius-lg);background:var(--color-primary-highlight);display:flex;align-items:center;justify-content:center;color:var(--color-primary);margin-bottom:var(--space-4)}
+.objetivo-card > div > p{color:var(--color-text-muted);line-height:1.8;font-size:var(--text-base)}
+.skills-list{list-style:none;display:flex;flex-direction:column;gap:var(--space-3)}
+.skill-item{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-4);background:var(--color-surface-offset);border-radius:var(--radius-lg)}
+.skill-icon{width:2rem;height:2rem;flex-shrink:0;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;margin-top:.1rem}
+.skill-text strong{display:block;font-size:var(--text-sm);font-weight:600;margin-bottom:var(--space-1)}
+.skill-text p{font-size:var(--text-xs);color:var(--color-text-muted);max-width:none;margin:0}
+@media(max-width:640px){.objetivo-card{grid-template-columns:1fr}}
+.materiales-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:var(--space-5)}
+.material-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-sm);transition:box-shadow var(--transition),transform var(--transition)}
+.material-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.material-icon-wrap{width:2.75rem;height:2.75rem;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-3)}
+.material-card h3{font-size:var(--text-sm);font-weight:700;margin-bottom:var(--space-2);font-family:var(--font-body)}
+.material-card p{font-size:var(--text-xs);color:var(--color-text-muted);margin:0;max-width:none}
+.formato-info{margin-top:var(--space-10);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
+.formato-box{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-8);box-shadow:var(--shadow-sm)}
+.formato-box h3{font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-3);display:flex;align-items:center;gap:var(--space-2)}
+.formato-canvas{display:flex;gap:var(--space-4);align-items:flex-end;margin-top:var(--space-4)}
+.canvas-vis{background:linear-gradient(135deg,var(--color-primary-highlight),var(--color-accent-highlight));border:2px solid var(--color-border);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--color-text-muted);font-size:.6rem;font-weight:600;text-align:center;line-height:1.4}
+.formato-desc{font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.7;margin:0;max-width:none}
+@media(max-width:640px){.formato-info{grid-template-columns:1fr}}
+.paginas-section{background:var(--color-surface);border-radius:var(--radius-xl);border:1px solid var(--color-border);padding:var(--space-10);box-shadow:var(--shadow-sm)}
+.paginas-visual{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-6)}
+.page-chip{width:2.5rem;height:3.2rem;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:var(--text-xs);font-weight:700;border:2px solid transparent}
+.page-chip.min-p{background:var(--color-accent-highlight);border-color:var(--color-accent);color:var(--color-accent)}
+.page-chip.mid-p{background:var(--color-primary-highlight);border-color:var(--color-primary);color:var(--color-primary)}
+.page-chip.max-p{background:var(--color-gold-highlight);border-color:var(--color-gold);color:var(--color-gold)}
+.paginas-legend{display:flex;gap:var(--space-6);flex-wrap:wrap;margin-top:var(--space-4)}
+.legend-item{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);color:var(--color-text-muted)}
+.legend-dot{width:.75rem;height:.75rem;border-radius:var(--radius-sm);flex-shrink:0}
+.steps-list{position:relative;display:flex;flex-direction:column;gap:0;list-style:none}
+.step-item{display:grid;grid-template-columns:3rem 1fr;gap:var(--space-5);padding-bottom:var(--space-8);position:relative}
+.step-item:last-child{padding-bottom:0}
+.step-item::before{content:'';position:absolute;left:1.4rem;top:3rem;bottom:0;width:2px;background:var(--color-divider)}
+.step-item:last-child::before{display:none}
+.step-num{width:3rem;height:3rem;border-radius:var(--radius-full);background:var(--color-primary);color:var(--color-text-inverse);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:var(--text-base);font-weight:700;flex-shrink:0;position:relative;z-index:1;box-shadow:var(--shadow-sm)}
+.step-body{padding-top:.5rem}
+.step-body h3{font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-3)}
+.step-body > p{color:var(--color-text-muted);font-size:var(--text-sm);margin-bottom:var(--space-3);line-height:1.75;max-width:60ch}
+.step-tip{display:flex;align-items:flex-start;gap:var(--space-2);background:var(--color-primary-highlight);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font-size:var(--text-xs);color:var(--color-text);margin-top:var(--space-3);line-height:1.6}
+.step-tip svg{flex-shrink:0;color:var(--color-primary);margin-top:.1rem}
+.tabs{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-8);border-bottom:1px solid var(--color-divider);padding-bottom:var(--space-1)}
+.tab-btn{font-size:var(--text-sm);font-weight:500;padding:var(--space-2) var(--space-4);border-radius:var(--radius-md) var(--radius-md) 0 0;color:var(--color-text-muted);position:relative;bottom:-1px;border:1px solid transparent;border-bottom:none}
+.tab-btn.active{color:var(--color-primary);background:var(--color-bg);border-color:var(--color-divider);border-bottom-color:var(--color-bg)}
+.tab-btn:hover:not(.active){background:var(--color-surface-offset)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.tecnica-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:var(--space-5)}
+.tecnica-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5)}
+.tecnica-swatch{width:100%;height:80px;border-radius:var(--radius-md);margin-bottom:var(--space-4)}
+.tecnica-card h4{font-size:var(--text-sm);font-weight:700;margin-bottom:var(--space-2);font-family:var(--font-body)}
+.tecnica-card p{font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.65;margin:0;max-width:none}
+.swatch-liso{background:linear-gradient(135deg,#7ab8e8 0%,#a8d8f0 50%,#c8eaf9 100%)}
+.swatch-plano{background:var(--color-accent-highlight)}
+.swatch-multi{background:linear-gradient(to bottom right,#ff6b6b,#ffd166,#06d6a0,#118ab2)}
+.swatch-geo{background:conic-gradient(from 0deg,#f4a261,#e76f51,#264653,#2a9d8f,#e9c46a,#f4a261)}
+.swatch-puntos{background-color:#fef9c3;background-image:radial-gradient(circle,#f59e0b 2px,transparent 2px);background-size:16px 16px}
+.swatch-lineas{background:repeating-linear-gradient(45deg,#f0fdf4,#f0fdf4 6px,#86efac 6px,#86efac 8px)}
+.swatch-capas{background:linear-gradient(160deg,rgba(139,92,246,.45) 0%,rgba(59,130,246,.4) 40%,rgba(16,185,129,.45) 100%)}
+.swatch-humedo{background:linear-gradient(90deg,#fde68a,#fca5a5,#a5f3fc,#bbf7d0)}
+.swatch-trama{background:repeating-conic-gradient(#f97316 0% 10%,#fb923c 10% 20%)}
+.checklist-wrap{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-8);box-shadow:var(--shadow-sm)}
+.checklist-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);flex-wrap:wrap;gap:var(--space-4)}
+.progress-bar-wrap{flex:1;min-width:140px;height:8px;background:var(--color-surface-offset);border-radius:var(--radius-full);overflow:hidden}
+.progress-bar{height:100%;background:var(--color-accent);border-radius:var(--radius-full);transition:width .4s cubic-bezier(0.16,1,0.3,1);width:0%}
+.progress-label{font-size:var(--text-xs);color:var(--color-text-muted);white-space:nowrap}
+.check-group{margin-bottom:var(--space-6)}
+.check-group-title{font-size:var(--text-sm);font-weight:700;color:var(--color-text);margin-bottom:var(--space-3);display:flex;align-items:center;gap:var(--space-2)}
+.check-items{display:flex;flex-direction:column;gap:var(--space-2)}
+.check-item{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);transition:background var(--transition);cursor:pointer}
+.check-item:hover{background:var(--color-surface-offset)}
+.check-item input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:1.2rem;height:1.2rem;min-width:1.2rem;border:2px solid var(--color-border);border-radius:var(--radius-sm);flex-shrink:0;margin-top:.15rem;transition:all var(--transition);position:relative;cursor:pointer}
+.check-item input[type="checkbox"]:checked{background:var(--color-accent);border-color:var(--color-accent)}
+.check-item input[type="checkbox"]:checked::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-58%) rotate(45deg);width:5px;height:9px;border:2px solid white;border-top:none;border-left:none}
+.check-item .check-label{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.5;cursor:pointer}
+.check-item input:checked ~ .check-label{text-decoration:line-through;color:var(--color-text-faint)}
+.btn-reset{font-size:var(--text-xs);color:var(--color-text-muted);padding:var(--space-2) var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-full);display:inline-flex;align-items:center;gap:var(--space-1)}
+.btn-reset:hover{background:var(--color-surface-offset)}
+.consejos-list{display:flex;flex-direction:column;gap:var(--space-3)}
+.consejo-item{border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;background:var(--color-surface)}
+.consejo-trigger{display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-5);width:100%;text-align:left;font-size:var(--text-sm);font-weight:600}
+.consejo-trigger:hover{background:var(--color-surface-offset)}
+.consejo-trigger[aria-expanded="true"]{background:var(--color-surface-offset)}
+.consejo-trigger .chev{transition:transform var(--transition);flex-shrink:0}
+.consejo-trigger[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.consejo-body{display:none;padding:var(--space-4) var(--space-5) var(--space-5);font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.75;border-top:1px solid var(--color-divider)}
+.consejo-body.open{display:block}
+.limit-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.limit-card{padding:var(--space-5);border-radius:var(--radius-lg);display:flex;align-items:flex-start;gap:var(--space-4)}
+.limit-card.permitido{background:var(--color-accent-highlight);border:1px solid var(--color-accent)}
+.limit-card.no-permitido{background:#fce8e8;border:1px solid #e0a0a0}
+[data-theme="dark"] .limit-card.no-permitido{background:#3d1a1a;border-color:#7a3535}
+.limit-icon{width:2.25rem;height:2.25rem;min-width:2.25rem;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center}
+.limit-icon.si{background:var(--color-accent);color:var(--color-text-inverse)}
+.limit-icon.no{background:#d93a3a;color:white}
+.limit-card h4{font-size:var(--text-sm);font-weight:700;margin-bottom:var(--space-2)}
+.limit-card p{font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.65;margin:0;max-width:none}
+@media(max-width:640px){.limit-grid{grid-template-columns:1fr}}
+footer{background:var(--color-surface);border-top:1px solid var(--color-divider);padding:var(--space-10) 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4)}
+.footer-copy{font-size:var(--text-xs);color:var(--color-text-faint)}
+.fade-in{opacity:1}
+@supports(animation-timeline:scroll()){.fade-in{opacity:0;animation:reveal-fade linear both;animation-timeline:view();animation-range:entry 0% entry 80%}@keyframes reveal-fade{to{opacity:1}}}
+
+.video-link{display:inline-flex;align-items:center;gap:var(--space-2);margin-top:var(--space-4);font-size:var(--text-xs);font-weight:600;color:var(--color-primary);text-decoration:none;padding:var(--space-2) var(--space-3);border:1px solid var(--color-primary-highlight);border-radius:var(--radius-full);background:var(--color-primary-highlight);transition:background var(--transition),border-color var(--transition)}
+.video-link:hover{background:var(--color-primary);color:var(--color-text-inverse);border-color:var(--color-primary)}
+.video-link svg{flex-shrink:0}
+.tecnica-card{display:flex;flex-direction:column}
+.tecnica-card p{flex:1}
+
+
+.video-resources{margin-top:var(--space-10)}
+.video-featured{background:var(--color-primary-highlight);border:2px solid var(--color-primary);border-radius:var(--radius-xl);padding:var(--space-8);margin-bottom:var(--space-8);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8);align-items:center}
+.video-featured-badge{display:inline-flex;align-items:center;gap:var(--space-2);background:var(--color-primary);color:var(--color-text-inverse);font-size:var(--text-xs);font-weight:700;padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);letter-spacing:.05em;text-transform:uppercase;margin-bottom:var(--space-3)}
+.video-featured h3{font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-2)}
+.video-featured p{font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.7;margin-bottom:var(--space-5);max-width:48ch}
+.video-featured .btn-watch{display:inline-flex;align-items:center;gap:var(--space-2);background:var(--color-primary);color:var(--color-text-inverse);font-size:var(--text-sm);font-weight:600;padding:var(--space-3) var(--space-5);border-radius:var(--radius-full);text-decoration:none}
+.video-featured .btn-watch:hover{background:var(--color-primary-hover);box-shadow:var(--shadow-md)}
+.video-thumb-wrap{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:16/9;background:var(--color-surface-dynamic);position:relative;box-shadow:var(--shadow-md)}
+.video-thumb-wrap iframe{width:100%;height:100%;border:none;display:block}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:var(--space-5)}
+.video-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:box-shadow var(--transition),transform var(--transition)}
+.video-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.video-card-thumb{aspect-ratio:16/9;background:var(--color-surface-dynamic);overflow:hidden;position:relative}
+.video-card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.video-card:hover .video-card-thumb img{transform:scale(1.04)}
+.video-play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:oklch(0.1 0 0/.3)}
+.video-play-btn{width:3rem;height:3rem;border-radius:50%;background:var(--color-primary);display:flex;align-items:center;justify-content:center;color:white;box-shadow:var(--shadow-md);transition:transform var(--transition),background var(--transition)}
+.video-card:hover .video-play-btn{transform:scale(1.1);background:var(--color-primary-hover)}
+.video-card-body{padding:var(--space-4) var(--space-5)}
+.video-card-label{font-size:var(--text-xs);font-weight:600;color:var(--color-primary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--space-2)}
+.video-card h4{font-size:var(--text-sm);font-weight:700;margin-bottom:var(--space-2);font-family:var(--font-body);line-height:1.4}
+.video-card p{font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.6;margin:0 0 var(--space-4)}
+.video-card a{display:inline-flex;align-items:center;gap:var(--space-1);font-size:var(--text-xs);font-weight:600;color:var(--color-primary);text-decoration:none}
+.video-card a:hover{text-decoration:underline}
+@media(max-width:640px){.video-featured{grid-template-columns:1fr}}
+
+
+/* ── QUIZ FORM ─────────────────────────────── */
+.quiz-wrap{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-8);box-shadow:var(--shadow-sm)}
+.quiz-progress-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6);flex-wrap:wrap;gap:var(--space-4)}
+.quiz-step-label{font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted)}
+.quiz-prog-bar-wrap{flex:1;min-width:120px;height:6px;background:var(--color-surface-offset);border-radius:var(--radius-full);overflow:hidden}
+.quiz-prog-bar{height:100%;background:var(--color-primary);border-radius:var(--radius-full);transition:width .4s cubic-bezier(0.16,1,0.3,1)}
+.form-step{display:none}.form-step.active{display:block}
+.form-section-title{font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-5);display:flex;align-items:center;gap:var(--space-2);color:var(--color-text)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.form-field{display:flex;flex-direction:column;gap:var(--space-2)}
+.form-field.full{grid-column:1/-1}
+.form-field label{font-size:var(--text-sm);font-weight:600;color:var(--color-text)}
+.form-field label span.req{color:var(--color-primary);margin-left:2px}
+.form-field input,.form-field select,.form-field textarea{padding:var(--space-3) var(--space-4);border:1.5px solid var(--color-border);border-radius:var(--radius-md);font-size:var(--text-sm);background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);transition:border-color var(--transition),box-shadow var(--transition)}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px oklch(from var(--color-primary) l c h/.15);outline:none}
+.form-field textarea{resize:vertical;min-height:90px}
+.form-field .hint{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-1)}
+.form-field .field-error{font-size:var(--text-xs);color:#d93a3a;display:none;margin-top:var(--space-1)}
+.form-field.invalid input,.form-field.invalid select,.form-field.invalid textarea{border-color:#d93a3a}
+.form-field.invalid .field-error{display:block}
+.question-block{margin-bottom:var(--space-8)}
+.question-block:last-child{margin-bottom:0}
+.question-num{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--color-primary);color:var(--color-text-inverse);font-size:var(--text-xs);font-weight:700;flex-shrink:0;margin-right:var(--space-2)}
+.question-text{font-size:var(--text-sm);font-weight:600;color:var(--color-text);margin-bottom:var(--space-4);display:flex;align-items:flex-start;gap:var(--space-2);line-height:1.5}
+.options-list{display:flex;flex-direction:column;gap:var(--space-2)}
+.option-label{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3) var(--space-4);border:1.5px solid var(--color-border);border-radius:var(--radius-md);cursor:pointer;transition:background var(--transition),border-color var(--transition);font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.45}
+.option-label:hover{background:var(--color-surface-offset);border-color:var(--color-text-faint)}
+.option-label input[type="radio"]{appearance:none;-webkit-appearance:none;width:1.1rem;height:1.1rem;min-width:1.1rem;border:2px solid var(--color-border);border-radius:50%;margin-top:.15rem;transition:all var(--transition);position:relative;cursor:pointer;flex-shrink:0}
+.option-label input[type="radio"]:checked{border-color:var(--color-primary);background:var(--color-primary)}
+.option-label input[type="radio"]:checked::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:50%;background:white}
+.option-label:has(input:checked){background:var(--color-primary-highlight);border-color:var(--color-primary);color:var(--color-text)}
+.form-nav{display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid var(--color-divider);gap:var(--space-4)}
+.btn-nav-prev{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-5);border:1.5px solid var(--color-border);color:var(--color-text-muted);font-size:var(--text-sm);font-weight:500;border-radius:var(--radius-full);background:transparent}
+.btn-nav-prev:hover{background:var(--color-surface-offset)}
+.btn-nav-next,.btn-submit{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-6);background:var(--color-primary);color:var(--color-text-inverse);font-size:var(--text-sm);font-weight:600;border-radius:var(--radius-full)}
+.btn-nav-next:hover,.btn-submit:hover{background:var(--color-primary-hover);box-shadow:var(--shadow-md)}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed}
+.success-state{display:none;text-align:center;padding:var(--space-12) var(--space-8)}
+.success-icon{width:4rem;height:4rem;border-radius:50%;background:var(--color-accent-highlight);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-5);color:var(--color-accent)}
+.success-state h3{font-size:var(--text-xl);font-weight:700;margin-bottom:var(--space-3)}
+.success-state p{color:var(--color-text-muted);font-size:var(--text-base);margin-bottom:var(--space-6);max-width:44ch;margin-inline:auto}
+.score-display{display:inline-flex;align-items:center;gap:var(--space-3);background:var(--color-accent-highlight);border:2px solid var(--color-accent);border-radius:var(--radius-xl);padding:var(--space-4) var(--space-8);margin-bottom:var(--space-6)}
+.score-num{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;color:var(--color-accent)}
+.score-denom{font-size:var(--text-base);color:var(--color-text-muted)}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.form-nav{flex-wrap:wrap}}
+
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Fondos de Cuentos inicio">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="var(--color-primary)"/>
+          <rect x="5" y="6" width="10" height="14" rx="2" fill="white" opacity=".9"/>
+          <rect x="13" y="6" width="10" height="14" rx="2" fill="white" opacity=".5"/>
+          <circle cx="8.5" cy="22.5" r="2" fill="var(--color-accent)"/>
+        </svg>
+        <span class="logo-text">Fondos de <em>Cuentos</em></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#objetivo" class="nav-link">Objetivo</a>
+        <a href="#materiales" class="nav-link">Materiales</a>
+        <a href="#pasos" class="nav-link">Pasos</a>
+        <a href="#tecnicas" class="nav-link">Técnicas</a>
+        <a href="#videos" class="nav-link">Videos</a><a href="#cuestionario" class="nav-link">Cuestionario</a><a href="#checklist" class="nav-link">Checklist</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" data-theme-toggle aria-label="Cambiar modo de color">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow">Diseño Gráfico · Ilustración Editorial</p>
+        <h1 id="hero-h">Guía de <em>Fondos</em> para Cuentos con Marcadores</h1>
+        <p class="hero-desc">Desarrolla habilidades en el diseño de fondos de páginas para cuentos utilizando la técnica de marcadores, con estilos acordes a una presentación profesional y artística.</p>
+        <div class="hero-ctas">
+          <a href="#pasos" class="btn-primary">
+            <i data-lucide="play-circle" style="width:15px;height:15px"></i>
+            Comenzar guía
+          </a>
+          <a href="#checklist" class="btn-secondary">
+            <i data-lucide="check-square" style="width:15px;height:15px"></i>
+            Checklist
+          </a>
+        </div>
+        <div class="hero-badges">
+          <span class="badge"><span class="badge-dot" style="background:var(--color-primary)"></span>8–12 páginas</span>
+          <span class="badge"><span class="badge-dot" style="background:var(--color-accent)"></span>Marcadores</span>
+          <span class="badge"><span class="badge-dot" style="background:var(--color-gold)"></span>Técnica mixta</span>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/b0784968-d0fa-44ab-8d09-dfd04db048a9.png"
+             alt="Fondos abstractos coloridos para páginas de cuentos con marcadores"
+             width="480" height="480" loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- OBJETIVO -->
+<section class="section fade-in" id="objetivo" aria-labelledby="obj-h">
+  <div class="container">
+    <p class="section-label">Aprendizaje</p>
+    <h2 class="section-title" id="obj-h">Objetivo del Aprendizaje</h2>
+    <div class="objetivo-card">
+      <div>
+        <div class="objetivo-icon"><i data-lucide="target" style="width:24px;height:24px"></i></div>
+        <p>Desarrollar habilidades en el <strong>diseño de fondos de páginas para cuentos</strong> utilizando la técnica de marcadores, complementada con otras herramientas, asegurando la aplicación de colores y estilos acordes a una presentación <strong>profesional y artística</strong>.</p>
+      </div>
+      <ul class="skills-list" role="list">
+        <li class="skill-item">
+          <div class="skill-icon" style="background:var(--color-primary-highlight);color:var(--color-primary)"><i data-lucide="palette" style="width:16px;height:16px"></i></div>
+          <div class="skill-text"><strong>Uso del color</strong><p>Aplicar paletas cohesivas y crear armonías cromáticas para cada escena del cuento.</p></div>
+        </li>
+        <li class="skill-item">
+          <div class="skill-icon" style="background:var(--color-accent-highlight);color:var(--color-accent)"><i data-lucide="pen-tool" style="width:16px;height:16px"></i></div>
+          <div class="skill-text"><strong>Técnica con marcadores</strong><p>Dominar trazos, capas y difuminados propios del trabajo con marcadores de colores.</p></div>
+        </li>
+        <li class="skill-item">
+          <div class="skill-icon" style="background:var(--color-gold-highlight);color:var(--color-gold)"><i data-lucide="layers" style="width:16px;height:16px"></i></div>
+          <div class="skill-text"><strong>Composición editorial</strong><p>Lograr coherencia visual entre páginas para una narrativa gráfica fluida y profesional.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- MATERIALES -->
+<section class="section fade-in" id="materiales" aria-labelledby="mat-h">
+  <div class="container">
+    <p class="section-label">Lo que necesitas</p>
+    <h2 class="section-title" id="mat-h">Materiales Necesarios</h2>
+    <p class="section-sub">Reúne estos elementos antes de comenzar el proyecto de diseño de fondos.</p>
+    <div class="materiales-grid">
+      <div class="material-card">
+        <div class="material-icon-wrap" style="background:var(--color-primary-highlight);color:var(--color-primary)"><i data-lucide="file" style="width:22px;height:22px"></i></div>
+        <h3>Láminas dobles</h3>
+        <p>20 cm × 40 cm para escenas de doble página continua.</p>
+      </div>
+      <div class="material-card">
+        <div class="material-icon-wrap" style="background:var(--color-accent-highlight);color:var(--color-accent)"><i data-lucide="square" style="width:22px;height:22px"></i></div>
+        <h3>Láminas individuales</h3>
+        <p>20 cm × 20 cm para una escena por página.</p>
+      </div>
+      <div class="material-card">
+        <div class="material-icon-wrap" style="background:var(--color-gold-highlight);color:var(--color-gold)"><i data-lucide="pen" style="width:22px;height:22px"></i></div>
+        <h3>Marcadores de colores</h3>
+        <p>Herramienta principal. Variedad de tonos cálidos, fríos y neutros.</p>
+      </div>
+      <div class="material-card">
+        <div class="material-icon-wrap" style="background:#ece9f5;color:#7c3aed"><i data-lucide="pencil" style="width:22px;height:22px"></i></div>
+        <h3>Lápices</h3>
+        <p>Para bosquejar antes de aplicar marcadores. Dureza HB o 2H recomendada.</p>
+      </div>
+      <div class="material-card">
+        <div class="material-icon-wrap" style="background:#e9f5ec;color:#166534"><i data-lucide="ruler" style="width:22px;height:22px"></i></div>
+        <h3>Regla</h3>
+        <p>Para dimensiones precisas y líneas base del diseño.</p>
+      </div>
+      <div class="material-card">
+        <div class="material-icon-wrap" style="background:#fef3cd;color:#92400e"><i data-lucide="eraser" style="width:22px;height:22px"></i></div>
+        <h3>Goma de borrar</h3>
+        <p>Para eliminar marcas de lápiz cuando el diseño esté seco.</p>
+      </div>
+    </div>
+    <div class="formato-info">
+      <div class="formato-box">
+        <h3><i data-lucide="layout" style="width:16px;height:16px;color:var(--color-primary)"></i> Formato Doble Página</h3>
+        <div class="formato-canvas">
+          <div class="canvas-vis" style="width:90px;height:55px">20×40 cm<br>2 páginas</div>
+          <p class="formato-desc"><strong>Una lámina = dos páginas.</strong> Ideal para escenas panorámicas que requieren continuidad visual sin corte entre páginas.</p>
+        </div>
+      </div>
+      <div class="formato-box">
+        <h3><i data-lucide="layout-grid" style="width:16px;height:16px;color:var(--color-accent)"></i> Formato Individual</h3>
+        <div class="formato-canvas">
+          <div class="canvas-vis" style="width:55px;height:55px">20×20 cm<br>1 página</div>
+          <p class="formato-desc"><strong>Una lámina = una escena.</strong> Permite mayor variación estilística entre páginas cuando cada escena tiene su propio ambiente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PÁGINAS -->
+<section class="section fade-in" id="paginas">
+  <div class="container">
+    <p class="section-label">Estructura del proyecto</p>
+    <h2 class="section-title">Cantidad de Páginas</h2>
+    <div class="paginas-section">
+      <p style="color:var(--color-text-muted);font-size:var(--text-sm);max-width:52ch">Tu proyecto debe tener entre <strong style="color:var(--color-text)">8 páginas mínimo</strong> y <strong style="color:var(--color-text)">12 páginas máximo</strong>. Distribuye las escenas de tu cuento en este rango.</p>
+      <div class="paginas-visual" role="img" aria-label="Páginas 1 a 12 del proyecto">
+        <div class="page-chip min-p">1</div><div class="page-chip min-p">2</div><div class="page-chip min-p">3</div>
+        <div class="page-chip min-p">4</div><div class="page-chip min-p">5</div><div class="page-chip min-p">6</div>
+        <div class="page-chip min-p">7</div><div class="page-chip min-p">8</div>
+        <div class="page-chip mid-p">9</div><div class="page-chip mid-p">10</div>
+        <div class="page-chip max-p">11</div><div class="page-chip max-p">12</div>
+      </div>
+      <div class="paginas-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--color-accent)"></span>Mínimo requerido (1–8)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--color-primary)"></span>Zona óptima (9–10)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--color-gold)"></span>Máximo permitido (11–12)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PASOS -->
+<section class="section fade-in" id="pasos" aria-labelledby="pasos-h">
+  <div class="container">
+    <p class="section-label">Instrucciones</p>
+    <h2 class="section-title" id="pasos-h">Paso a Paso</h2>
+    <p class="section-sub">Sigue esta secuencia para desarrollar tus fondos con resultados profesionales y coherentes.</p>
+    <ol class="steps-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Preparación de la Lámina</h3>
+          <p>Selecciona las láminas de <strong>20×40 cm</strong> o <strong>20×20 cm</strong> según la estructura deseada. Utiliza un lápiz y una regla para marcar suavemente las dimensiones de las páginas.</p>
+          <div class="step-tip"><i data-lucide="lightbulb" style="width:14px;height:14px"></i><span>Verifica que el papel soporte marcadores: prueba absorbencia y peso antes de comenzar.</span></div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Marcado de Páginas</h3>
+          <p>En cada lámina, anota con lápiz el <strong>número de página o escena</strong> en una esquina discreta. El número debe ser visible como referencia pero fácil de borrar al finalizar.</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Diseño del Fondo</h3>
+          <p>Decide si el fondo será <strong>liso o abstracto</strong> según la escena del cuento. Dibuja primero a lápiz para asegurar proporciones. El diseño debe cubrir toda la superficie de la página.</p>
+          <div class="step-tip"><i data-lucide="lightbulb" style="width:14px;height:14px"></i><span>Recuerda: solo fondos lisos o abstractos. No se permiten escenas complejas o elementos figurativos.</span></div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Aplicación de Color</h3>
+          <p>Aplica los marcadores comenzando por las <strong>áreas más grandes</strong> y luego los detalles. Complementa con lápices de colores, pasteles o acuarelas para añadir efectos y texturas.</p>
+          <div class="step-tip"><i data-lucide="lightbulb" style="width:14px;height:14px"></i><span>Prueba siempre los marcadores en papel aparte antes de usarlos en la lámina principal.</span></div>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>Revisión y Detalles Finales</h3>
+          <p>Verifica que <strong>no queden áreas sin color</strong>. Realiza ajustes necesarios. Borra suavemente las marcas de lápiz solo cuando el diseño esté completamente seco.</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3>Montaje de las Páginas</h3>
+          <p>Organiza las páginas en el <strong>orden correcto</strong> de la secuencia narrativa. Verifica que todos los fondos mantengan cohesión de estilo y paleta cromática.</p>
+          <div class="step-tip"><i data-lucide="lightbulb" style="width:14px;height:14px"></i><span>Extiende todas las páginas juntas para evaluar la coherencia visual del conjunto.</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TÉCNICAS -->
+<section class="section fade-in" id="tecnicas" aria-labelledby="tec-h" style="background:var(--color-surface)">
+  <div class="container">
+    <p class="section-label">Exploración visual</p>
+    <h2 class="section-title" id="tec-h">Técnicas y Estilos de Fondo</h2>
+    <p class="section-sub">Cada estilo genera un ambiente narrativo distinto. Explora para encontrar el que mejor se adapta a tu cuento.</p>
+    <div class="tabs" role="tablist" aria-label="Tipos de técnica">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-lisos" id="tab-lisos">Fondos Lisos</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-abstractos" id="tab-abs">Abstractos</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-tec" id="tab-tec">Técnicas de marcador</button>
+    </div>
+    <div id="panel-lisos" class="tab-panel active" role="tabpanel" aria-labelledby="tab-lisos">
+      <div class="tecnica-grid">
+        <div class="tecnica-card">
+          <div class="tecnica-swatch swatch-liso"></div>
+          <h4>Degradado suave</h4>
+          <p>Transición gradual entre tonos. Ideal para cielos, atardeceres y ambientes de profundidad. Aplica el más intenso primero y difumina hacia el más claro.</p>
+          <a href="https://www.youtube.com/watch?v=NId7VECD2kk" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Ver tutorial: 3 técnicas de degradado con marcadores en YouTube">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.28 12.28 0 0 0-2.06-.17A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+            3 técnicas de degradado con marcadores
+          </a>
+        </div>
+        <div class="tecnica-card">
+          <div class="tecnica-swatch swatch-plano"></div>
+          <h4>Color plano uniforme</h4>
+          <p>Una sola tonalidad que cubre toda la superficie. Efectivo para escenas nocturnas, interiores o fondos de alto contraste con el personaje.</p>
+          <a href="https://www.youtube.com/watch?v=yPo7K9_X2TQ" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Ver tutorial: Top 7 consejos para pintar con marcadores en YouTube">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.28 12.28 0 0 0-2.06-.17A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+            Top 7 consejos para pintar con marcadores
+          </a>
+        </div>
+        <div class="tecnica-card">
+          <div class="tecnica-swatch swatch-multi"></div>
+          <h4>Multicolor en capas</h4>
+          <p>Superposición de colores planos en bloques. Evoca horizontes, escenas de fantasía o ambientes mágicos con transiciones entre zonas.</p>
+          <a href="https://www.youtube.com/watch?v=Wcl7dqAAHcg" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Ver tutorial: Degradado con marcadores Karin en YouTube">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.28 12.28 0 0 0-2.06-.17A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+            Paso a paso: degradado de color con marcadores
+          </a>
+        </div>
+      </div>
+    </div>
+    <div id="panel-abstractos" class="tab-panel" role="tabpanel" aria-labelledby="tab-abs">
+      <div class="tecnica-grid">
+        <div class="tecnica-card">
+          <div class="tecnica-swatch swatch-geo"></div>
+          <h4>Patrón geométrico</h4>
+          <p>Combinaciones de formas básicas en colores contrastantes. Crea ritmo visual sin representar escenas específicas, respetando el límite abstracto.</p>
+          <a href="https://www.youtube.com/watch?v=fZiLcNqacaw" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Ver tutorial: Guía de marcadores para principiantes en YouTube">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.28 12.28 0 0 0-2.06-.17A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+            Guía para principiantes con marcadores (Ohuhu)
+          </a>
+        </div>
+        <div class="tecnica-card">
+          <div class="tecnica-swatch swatch-puntos"></div>
+          <h4>Textura de puntos (Stippling)</h4>
+          <p>Aplicación de puntos de distintos tamaños. Da sensación de profundidad y movimiento sin elementos figurativos.</p>
+          <a href="https://www.youtube.com/watch?v=11cik7ob39k" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Ver tutorial: Técnica del stippling - punteado en YouTube">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.28 12.28 0 0 0-2.06-.17A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+            Técnica del Stippling (Punteado) — Lección 3
+          </a>
+        </div>
+        <div class="tecnica-card">
+          <div class="tecnica-swatch swatch-lineas"></div>
+          <h4>Tramas y líneas</h4>
+          <p>Líneas paralelas, cruzadas o en espiral que crean texturas visuales. Perfectas para sugerir movimiento, lluvia o corrientes de aire.</p>
+          <a href="https://www.youtube.com/watch?v=nJIFVnPJ2IY" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Ver tutorial: Técnica de entramado crosshatching en YouTube">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.28 12.28 0 0 0-2.06-.17A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+            Cómo dibujar con técnica de entramado (Crosshatching)
+          </a>
+        </div>
+      </div>
+    </div>
+    <div id="panel-tec" class="tab-panel" role="tabpanel" aria-labelledby="tab-tec">
+      <div class="tecnica-grid">
+        <div class="tecnica-card">
+          <div class="tecnica-swatch swatch-capas"></div>
+          <h4>Capas superpuestas</h4>
+          <p>Varias capas del mismo o distintos colores para tonos más profundos. Espera que cada capa seque antes de aplicar la siguiente para evitar sangrado.</p>
+          <a href="https://www.youtube.com/watch?v=yPo7K9_X2TQ" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Ver tutorial: Pintar con marcadores en capas en YouTube">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.28 12.28 0 0 0-2.06-.17A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+            Top 7 consejos para pintar con marcadores
+          </a>
+        </div>
+        <div class="tecnica-card">
+          <div class="tecnica-swatch swatch-humedo"></div>
+          <h4>Difuminado húmedo</h4>
+          <p>Aplica marcador sobre superficie con base de agua o superpón colores mientras aún están húmedos para mezclarlos directamente sobre el papel.</p>
+          <a href="https://www.youtube.com/watch?v=4rlYyKB1tN8" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Ver tutorial: Degradados con plumón y agua en YouTube">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.28 12.28 0 0 0-2.06-.17A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+            Cómo pintar degradados con plumón y agua
+          </a>
+        </div>
+        <div class="tecnica-card">
+          <div class="tecnica-swatch swatch-trama"></div>
+          <h4>Trama cruzada (Crosshatching)</h4>
+          <p>Líneas en distintas direcciones superpuestas. Combina colores complementarios para crear vibración óptica y texturas ricas con solo marcadores.</p>
+          <a href="https://www.youtube.com/watch?v=Y9TFwKLg9GE" target="_blank" rel="noopener noreferrer" class="video-link" aria-label="Ver tutorial: El arte de dominar el crosshatching en YouTube">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75 12.28 12.28 0 0 0-2.06-.17A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+            El arte de dominar el Crosshatching
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- RECURSOS EN VIDEO -->
+<section class="section fade-in" id="videos" aria-labelledby="vid-h" style="background:var(--color-surface)">
+  <div class="container">
+    <p class="section-label">Recursos audiovisuales</p>
+    <h2 class="section-title" id="vid-h">Videos de Referencia</h2>
+    <p class="section-sub">Tutoriales seleccionados sobre perspectiva invertida y técnicas de fondos para enriquecer tu proyecto de escenografía.</p>
+
+    <div class="video-resources">
+      <!-- VIDEO DESTACADO -->
+      <div class="video-featured">
+        <div>
+          <span class="video-featured-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Recurso destacado — Escenografía
+          </span>
+          <h3>Reverse Perspective Room Art Tutorial</h3>
+          <p>Aprende paso a paso cómo construir una habitación con perspectiva invertida usando papel y lápiz. Esta técnica puede utilizarse como recurso visual para mejorar la escenografía de fondos en cuentos, creando la ilusión de profundidad y espacio tridimensional en una superficie plana.</p>
+          <a href="https://www.youtube.com/watch?v=WwRBvUGFFfU" target="_blank" rel="noopener noreferrer" class="btn-watch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+            Ver tutorial en YouTube
+          </a>
+        </div>
+        <div class="video-thumb-wrap">
+          <iframe src="https://www.youtube.com/embed/WwRBvUGFFfU" title="Reverse Perspective Room Art Tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- GRID DE VIDEOS COMPLEMENTARIOS -->
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-card-thumb">
+            <img src="https://img.youtube.com/vi/ptGAplGCW6Y/mqdefault.jpg" alt="Tutorial Reverse Perspective Rooms para estudiantes" width="320" height="180" loading="lazy">
+            <div class="video-play-overlay">
+              <div class="video-play-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </div>
+            </div>
+          </div>
+          <div class="video-card-body">
+            <p class="video-card-label">Perspectiva invertida</p>
+            <h4>Reverse Perspective Rooms</h4>
+            <p>Tutorial para estudiantes de nivel elemental que explica cómo usar plantillas para crear esta ilusión óptica de profundidad espacial.</p>
+            <a href="https://www.youtube.com/watch?v=ptGAplGCW6Y" target="_blank" rel="noopener noreferrer">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+              Ver en YouTube
+            </a>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-card-thumb">
+            <img src="https://img.youtube.com/vi/RtRq7sFNla4/mqdefault.jpg" alt="Perspectiva invertida nueva forma de mirar el espacio" width="320" height="180" loading="lazy">
+            <div class="video-play-overlay">
+              <div class="video-play-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </div>
+            </div>
+          </div>
+          <div class="video-card-body">
+            <p class="video-card-label">Técnica avanzada</p>
+            <h4>Perspectiva Invertida: Una Nueva Forma de Mirar el Espacio</h4>
+            <p>El Prof. Carlos Jiménez enseña desde cero cómo realizar esta perspectiva con compás, regla y cartulina. Incluye plantilla descargable.</p>
+            <a href="https://www.youtube.com/watch?v=RtRq7sFNla4" target="_blank" rel="noopener noreferrer">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+              Ver en YouTube
+            </a>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-card-thumb">
+            <img src="https://img.youtube.com/vi/fzZy1FtYsVM/mqdefault.jpg" alt="Reverspective paintings Patrick Hughes" width="320" height="180" loading="lazy">
+            <div class="video-play-overlay">
+              <div class="video-play-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </div>
+            </div>
+          </div>
+          <div class="video-card-body">
+            <p class="video-card-label">Arte e ilusión óptica</p>
+            <h4>These 'Reverspective' Paintings are Mind-Boggling</h4>
+            <p>El artista Patrick Hughes y sus pinturas que generan ilusión 3D al moverse frente a ellas. Referencia inspiracional para pensar fondos con efecto de profundidad.</p>
+            <a href="https://www.youtube.com/watch?v=fzZy1FtYsVM" target="_blank" rel="noopener noreferrer">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-2.75A12.28 12.28 0 0 0 12 4a12 12 0 1 0 12 12 12 12 0 0 0-4.41-9.31ZM10 15.5v-7l6 3.5Z"/></svg>
+              Ver en YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<hr class="divider">
+
+<!-- CHECKLIST -->
+<section class="section fade-in" id="checklist" aria-labelledby="check-h">
+  <div class="container">
+    <p class="section-label">Seguimiento del proyecto</p>
+    <h2 class="section-title" id="check-h">Checklist Interactivo</h2>
+    <p class="section-sub">Marca cada tarea conforme avanzas. El progreso se actualiza en tiempo real.</p>
+    <div class="checklist-wrap">
+      <div class="checklist-header">
+        <div style="display:flex;align-items:center;gap:var(--space-3);flex:1;min-width:0">
+          <div class="progress-bar-wrap" role="progressbar" aria-label="Progreso del proyecto" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="pb-wrap">
+            <div class="progress-bar" id="pb"></div>
+          </div>
+          <span class="progress-label" id="pb-label" aria-live="polite">0 / 14 completadas</span>
+        </div>
+        <button class="btn-reset" onclick="resetChecklist()">
+          <i data-lucide="rotate-ccw" style="width:11px;height:11px"></i> Reiniciar
+        </button>
+      </div>
+      <div class="check-group">
+        <h3 class="check-group-title"><i data-lucide="package" style="width:15px;height:15px;color:var(--color-primary)"></i> Preparación</h3>
+        <div class="check-items">
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Reuní todos los materiales necesarios</span></label>
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Seleccioné el formato de lámina (20×40 o 20×20)</span></label>
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Marqué las dimensiones con lápiz y regla</span></label>
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Numeré cada página en esquina discreta</span></label>
+        </div>
+      </div>
+      <div class="check-group">
+        <h3 class="check-group-title"><i data-lucide="pencil" style="width:15px;height:15px;color:var(--color-accent)"></i> Diseño y boceto</h3>
+        <div class="check-items">
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Definí el tipo de fondo (liso o abstracto) por página</span></label>
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Realicé boceto a lápiz de todos los fondos</span></label>
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Probé la paleta de colores en papel aparte</span></label>
+        </div>
+      </div>
+      <div class="check-group">
+        <h3 class="check-group-title"><i data-lucide="palette" style="width:15px;height:15px;color:var(--color-gold)"></i> Aplicación de color</h3>
+        <div class="check-items">
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Apliqué color empezando por las áreas más grandes</span></label>
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Usé capas para lograr tonos más profundos</span></label>
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Complementé con lápices, pasteles o acuarelas</span></label>
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Verifiqué que no queden áreas sin color</span></label>
+        </div>
+      </div>
+      <div class="check-group" style="margin-bottom:0">
+        <h3 class="check-group-title"><i data-lucide="check-circle" style="width:15px;height:15px;color:var(--color-primary)"></i> Revisión y montaje</h3>
+        <div class="check-items">
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Borré las marcas de lápiz (diseño completamente seco)</span></label>
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Organicé las páginas en orden correcto</span></label>
+          <label class="check-item"><input type="checkbox" class="check-input" onchange="updateProgress()"><span class="check-label">Verifiqué cohesión de estilo y color en el conjunto</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONSEJOS -->
+<section class="section fade-in" id="consejos" aria-labelledby="cons-h">
+  <div class="container">
+    <p class="section-label">Mejores prácticas</p>
+    <h2 class="section-title" id="cons-h">Consejos Útiles</h2>
+    <p class="section-sub">Estrategias probadas para elevar la calidad de tus fondos y evitar errores frecuentes.</p>
+    <div class="consejos-list">
+      <div class="consejo-item">
+        <button class="consejo-trigger" aria-expanded="false" onclick="toggleConsejo(this)">
+          <span style="display:flex;align-items:center;gap:var(--space-3)"><i data-lucide="test-tube" style="width:15px;height:15px;color:var(--color-primary)"></i>Prueba de Colores</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="consejo-body">Antes de aplicar los colores en la lámina principal, prueba los marcadores en papel aparte para ver cómo se mezclan. Algunos marcadores pueden sangrar o dar tonos diferentes según el tipo de papel.</div>
+      </div>
+      <div class="consejo-item">
+        <button class="consejo-trigger" aria-expanded="false" onclick="toggleConsejo(this)">
+          <span style="display:flex;align-items:center;gap:var(--space-3)"><i data-lucide="layers" style="width:15px;height:15px;color:var(--color-accent)"></i>Capas de Color</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="consejo-body">Aplica el color en capas sucesivas para lograr tonos más profundos. Cada capa adicional enriquece el tono y añade dimensión. Evita saturar el papel de golpe aplicando todo el pigmento de una vez.</div>
+      </div>
+      <div class="consejo-item">
+        <button class="consejo-trigger" aria-expanded="false" onclick="toggleConsejo(this)">
+          <span style="display:flex;align-items:center;gap:var(--space-3)"><i data-lucide="sparkles" style="width:15px;height:15px;color:var(--color-gold)"></i>Texturas Expresivas</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="consejo-body">Experimenta con stippling (puntos), hatching (líneas paralelas) y cross-hatching (trama cruzada). Estas técnicas crean texturas que dan carácter y personalidad a cada fondo sin caer en la figuración.</div>
+      </div>
+      <div class="consejo-item">
+        <button class="consejo-trigger" aria-expanded="false" onclick="toggleConsejo(this)">
+          <span style="display:flex;align-items:center;gap:var(--space-3)"><i data-lucide="git-branch" style="width:15px;height:15px;color:var(--color-primary)"></i>Coherencia entre páginas</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="consejo-body">Define una paleta base de 3–5 colores para usar en todos los fondos. Varía las proporciones según el ambiente de cada escena, pero mantén los mismos colores para garantizar unidad visual a lo largo del cuento.</div>
+      </div>
+      <div class="consejo-item">
+        <button class="consejo-trigger" aria-expanded="false" onclick="toggleConsejo(this)">
+          <span style="display:flex;align-items:center;gap:var(--space-3)"><i data-lucide="wind" style="width:15px;height:15px;color:var(--color-accent)"></i>Secado y cuidado del papel</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="consejo-body">Deja secar completamente cada capa antes de continuar. Coloca la lámina sobre una superficie plana para evitar deformaciones. Si el papel se ondula, prensarlo con un libro pesado mientras seca lo devuelve a su forma original.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- LIMITANTES -->
+<section class="section fade-in" id="limitantes" aria-labelledby="lim-h">
+  <div class="container">
+    <p class="section-label">Criterios del proyecto</p>
+    <h2 class="section-title" id="lim-h">Lo que se Permite y lo que No</h2>
+    <p class="section-sub">El fondo debe mantenerse en el plano abstracto o liso para no interferir con el contenido narrativo de cada página.</p>
+    <div class="limit-grid">
+      <div class="limit-card permitido">
+        <div class="limit-icon si"><i data-lucide="check" style="width:18px;height:18px"></i></div>
+        <div>
+          <h4>Sí permitido</h4>
+          <p>Fondos lisos de color uniforme, degradados suaves, patrones abstractos geométricos, texturas con puntos o líneas, y uso de técnicas mixtas (pasteles, acuarelas) como complemento a los marcadores.</p>
+        </div>
+      </div>
+      <div class="limit-card no-permitido">
+        <div class="limit-icon no"><i data-lucide="x" style="width:18px;height:18px"></i></div>
+        <div>
+          <h4>No permitido</h4>
+          <p>Fondos con representaciones de escenas complejas, elementos figurativos reconocibles, ilustraciones detalladas o cualquier elemento visual que compita con el enfoque principal de la página.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CUESTIONARIO -->
+<section class="section fade-in" id="cuestionario" aria-labelledby="quiz-h">
+  <div class="container">
+    <p class="section-label">Evaluación de aprendizaje</p>
+    <h2 class="section-title" id="quiz-h">Cuestionario de Técnicas</h2>
+    <p class="section-sub">Completa tu registro y responde las preguntas sobre las técnicas de fondos. Tu resultado será enviado al docente.</p>
+
+    <div class="quiz-wrap">
+      <!-- PROGRESO -->
+      <div class="quiz-progress-header">
+        <span class="quiz-step-label" id="step-label">Paso 1 de 3 — Datos personales</span>
+        <div class="quiz-prog-bar-wrap" role="progressbar" aria-label="Progreso del formulario" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100">
+          <div class="quiz-prog-bar" id="quiz-pb" style="width:33%"></div>
+        </div>
+      </div>
+
+      <!-- PASO 1: DATOS PERSONALES -->
+      <div class="form-step active" id="step-1">
+        <h3 class="form-section-title">
+          <i data-lucide="user" style="width:18px;height:18px;color:var(--color-primary)"></i>
+          Datos del Estudiante
+        </h3>
+        <div class="form-grid">
+          <div class="form-field" id="f-nombre">
+            <label for="inp-nombre">Nombres <span class="req">*</span></label>
+            <input type="text" id="inp-nombre" name="nombres" placeholder="Ej. María Elena" autocomplete="given-name">
+            <span class="field-error">Por favor ingresa tus nombres.</span>
+          </div>
+          <div class="form-field" id="f-apellido">
+            <label for="inp-apellido">Apellidos <span class="req">*</span></label>
+            <input type="text" id="inp-apellido" name="apellidos" placeholder="Ej. Torres Ríos" autocomplete="family-name">
+            <span class="field-error">Por favor ingresa tus apellidos.</span>
+          </div>
+          <div class="form-field full" id="f-correo">
+            <label for="inp-correo">Correo institucional <span class="req">*</span></label>
+            <input type="email" id="inp-correo" name="correo_estudiante" placeholder="usuario@idc.edu.pe" autocomplete="email">
+            <span class="hint">Usa tu correo institucional @idc.edu.pe</span>
+            <span class="field-error">Ingresa un correo institucional válido.</span>
+          </div>
+          <div class="form-field full" id="f-seccion">
+            <label for="inp-seccion">Sección / Ciclo</label>
+            <input type="text" id="inp-seccion" name="seccion" placeholder="Ej. 2-A / III Ciclo">
+          </div>
+        </div>
+        <div class="form-nav">
+          <span></span>
+          <button type="button" class="btn-nav-next" onclick="nextStep(1)">
+            Continuar al cuestionario
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 2: PREGUNTAS -->
+      <div class="form-step" id="step-2">
+        <h3 class="form-section-title">
+          <i data-lucide="help-circle" style="width:18px;height:18px;color:var(--color-primary)"></i>
+          Cuestionario de Técnicas de Fondos
+        </h3>
+
+        <!-- Q1 -->
+        <div class="question-block">
+          <p class="question-text"><span class="question-num">1</span>¿Cuál es la función principal de un fondo en la ilustración de un cuento?</p>
+          <div class="options-list" role="radiogroup" aria-label="Pregunta 1">
+            <label class="option-label"><input type="radio" name="q1" value="a">Narrar la historia con detalle</label>
+            <label class="option-label"><input type="radio" name="q1" value="b">Crear el ambiente o atmósfera de la escena</label>
+            <label class="option-label"><input type="radio" name="q1" value="c">Reemplazar al personaje principal</label>
+            <label class="option-label"><input type="radio" name="q1" value="d">Mostrar el final del cuento</label>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-block">
+          <p class="question-text"><span class="question-num">2</span>Según las instrucciones del proyecto, ¿cuántas páginas como mínimo debe tener el cuento?</p>
+          <div class="options-list" role="radiogroup" aria-label="Pregunta 2">
+            <label class="option-label"><input type="radio" name="q2" value="a">4 páginas</label>
+            <label class="option-label"><input type="radio" name="q2" value="b">6 páginas</label>
+            <label class="option-label"><input type="radio" name="q2" value="c">8 páginas</label>
+            <label class="option-label"><input type="radio" name="q2" value="d">12 páginas</label>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-block">
+          <p class="question-text"><span class="question-num">3</span>¿Qué técnica consiste en aplicar puntos de distintos tamaños y densidades para crear profundidad?</p>
+          <div class="options-list" role="radiogroup" aria-label="Pregunta 3">
+            <label class="option-label"><input type="radio" name="q3" value="a">Crosshatching</label>
+            <label class="option-label"><input type="radio" name="q3" value="b">Difuminado húmedo</label>
+            <label class="option-label"><input type="radio" name="q3" value="c">Stippling o punteado</label>
+            <label class="option-label"><input type="radio" name="q3" value="d">Capas superpuestas</label>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-block">
+          <p class="question-text"><span class="question-num">4</span>¿En qué orden correcto se debe aplicar el color con marcadores?</p>
+          <div class="options-list" role="radiogroup" aria-label="Pregunta 4">
+            <label class="option-label"><input type="radio" name="q4" value="a">Primero los detalles finos y luego las áreas grandes</label>
+            <label class="option-label"><input type="radio" name="q4" value="b">Primero las áreas más grandes y luego los detalles finos</label>
+            <label class="option-label"><input type="radio" name="q4" value="c">En cualquier orden indistintamente</label>
+            <label class="option-label"><input type="radio" name="q4" value="d">Solo usar una capa gruesa al final</label>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-block">
+          <p class="question-text"><span class="question-num">5</span>¿Qué ventaja tiene el formato de lámina 20×40 cm frente al de 20×20 cm?</p>
+          <div class="options-list" role="radiogroup" aria-label="Pregunta 5">
+            <label class="option-label"><input type="radio" name="q5" value="a">Requiere menos marcadores</label>
+            <label class="option-label"><input type="radio" name="q5" value="b">Permite escenas panorámicas de doble página sin interrupción</label>
+            <label class="option-label"><input type="radio" name="q5" value="c">Es más fácil de almacenar</label>
+            <label class="option-label"><input type="radio" name="q5" value="d">Admite solo colores cálidos</label>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-block">
+          <p class="question-text"><span class="question-num">6</span>¿Cuál es el propósito de probar los marcadores en papel aparte antes de usarlos en la lámina?</p>
+          <div class="options-list" role="radiogroup" aria-label="Pregunta 6">
+            <label class="option-label"><input type="radio" name="q6" value="a">Para gastar el exceso de tinta</label>
+            <label class="option-label"><input type="radio" name="q6" value="b">Para verificar cómo se mezclan y si sangran sobre ese papel</label>
+            <label class="option-label"><input type="radio" name="q6" value="c">Es un paso opcional sin relevancia</label>
+            <label class="option-label"><input type="radio" name="q6" value="d">Para medir el tiempo de secado del papel</label>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-block">
+          <p class="question-text"><span class="question-num">7</span>¿Cuál de las siguientes opciones NO está permitida en el diseño del fondo?</p>
+          <div class="options-list" role="radiogroup" aria-label="Pregunta 7">
+            <label class="option-label"><input type="radio" name="q7" value="a">Fondos lisos de un solo color</label>
+            <label class="option-label"><input type="radio" name="q7" value="b">Patrones geométricos abstractos</label>
+            <label class="option-label"><input type="radio" name="q7" value="c">Escenas figurativas complejas con personajes</label>
+            <label class="option-label"><input type="radio" name="q7" value="d">Degradados suaves con marcadores</label>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-block">
+          <p class="question-text"><span class="question-num">8</span>¿Qué técnica de la perspectiva invertida se puede usar para mejorar la escenografía de un fondo?</p>
+          <div class="options-list" role="radiogroup" aria-label="Pregunta 8">
+            <label class="option-label"><input type="radio" name="q8" value="a">Stippling con puntos blancos sobre negro</label>
+            <label class="option-label"><input type="radio" name="q8" value="b">Reverse Perspective Room, que crea ilusión de profundidad tridimensional</label>
+            <label class="option-label"><input type="radio" name="q8" value="c">Trama cruzada en colores complementarios</label>
+            <label class="option-label"><input type="radio" name="q8" value="d">Difuminado húmedo con acuarela y sal</label>
+          </div>
+        </div>
+
+        <!-- Q9 - ABIERTA -->
+        <div class="question-block">
+          <p class="question-text"><span class="question-num">9</span>¿Por qué es importante mantener una paleta de colores común en todos los fondos del cuento? Explica brevemente.</p>
+          <div class="form-field">
+            <textarea name="q9_abierta" id="q9" placeholder="Escribe tu respuesta aquí..." rows="4" aria-label="Respuesta pregunta 9"></textarea>
+          </div>
+        </div>
+
+        <!-- Q10 - ABIERTA -->
+        <div class="question-block">
+          <p class="question-text"><span class="question-num">10</span>Describe con tus propias palabras la técnica de "capas superpuestas" con marcadores y cuándo la aplicarías.</p>
+          <div class="form-field">
+            <textarea name="q10_abierta" id="q10" placeholder="Escribe tu respuesta aquí..." rows="4" aria-label="Respuesta pregunta 10"></textarea>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button type="button" class="btn-nav-prev" onclick="prevStep(2)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Atrás
+          </button>
+          <button type="button" class="btn-nav-next" onclick="nextStep(2)">
+            Revisar y enviar
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 3: CONFIRMACIÓN Y ENVÍO -->
+      <div class="form-step" id="step-3">
+        <h3 class="form-section-title">
+          <i data-lucide="send" style="width:18px;height:18px;color:var(--color-primary)"></i>
+          Confirmar y Enviar
+        </h3>
+        <div style="background:var(--color-surface-offset);border-radius:var(--radius-lg);padding:var(--space-5);margin-bottom:var(--space-6)">
+          <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:var(--space-3)">Resumen de tu registro:</p>
+          <div id="review-data" style="font-size:var(--text-sm);display:flex;flex-direction:column;gap:var(--space-2)"></div>
+        </div>
+        <div style="background:var(--color-accent-highlight);border:1px solid var(--color-accent);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-6);font-size:var(--text-xs);color:var(--color-text);display:flex;align-items:flex-start;gap:var(--space-2)">
+          <i data-lucide="info" style="width:14px;height:14px;color:var(--color-accent);flex-shrink:0;margin-top:.1rem"></i>
+          <span>Tus respuestas serán enviadas al correo del docente <strong>mquiroz@idc.edu.pe</strong> junto con tu información de registro. Asegúrate de haber completado todas las preguntas antes de enviar.</span>
+        </div>
+        <div style="margin-bottom:var(--space-5)">
+          <p id="quiz-score-preview" style="font-size:var(--text-sm);color:var(--color-text-muted)"></p>
+        </div>
+        <div class="form-nav">
+          <button type="button" class="btn-nav-prev" onclick="prevStep(3)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Revisar respuestas
+          </button>
+          <button type="button" class="btn-submit" id="btn-enviar" onclick="submitForm()">
+            <i data-lucide="send" style="width:15px;height:15px"></i>
+            Enviar cuestionario
+          </button>
+        </div>
+      </div>
+
+      <!-- ESTADO DE ÉXITO -->
+      <div class="success-state" id="success-state">
+        <div class="success-icon">
+          <i data-lucide="check-circle" style="width:36px;height:36px"></i>
+        </div>
+        <h3>¡Cuestionario enviado!</h3>
+        <p>Tu cuestionario ha sido enviado correctamente al docente. Recibirás confirmación en tu correo institucional.</p>
+        <div class="score-display">
+          <span class="score-num" id="final-score">—</span>
+          <span class="score-denom">/ 8 respuestas objetivas</span>
+        </div>
+        <button type="button" onclick="resetQuiz()" style="font-size:var(--text-sm);color:var(--color-text-muted);text-decoration:underline;background:none;border:none;cursor:pointer;padding:var(--space-2)">Reiniciar formulario</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="var(--color-primary)"/>
+          <rect x="5" y="6" width="10" height="14" rx="2" fill="white" opacity=".9"/>
+          <rect x="13" y="6" width="10" height="14" rx="2" fill="white" opacity=".5"/>
+          <circle cx="8.5" cy="22.5" r="2" fill="var(--color-accent)"/>
+        </svg>
+        <span style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:600">Fondos de Cuentos</span>
+      </div>
+      <p class="footer-copy">Guía didáctica de diseño con marcadores · Uso educativo</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
+  let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  r.setAttribute('data-theme',d);
+  if(t)t.addEventListener('click',()=>{
+    d=d==='dark'?'light':'dark';
+    r.setAttribute('data-theme',d);
+    t.innerHTML=d==='dark'
+      ?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      :'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  });
+})();
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const pid=btn.getAttribute('aria-controls');
+    document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');btn.setAttribute('aria-selected','true');
+    document.getElementById(pid).classList.add('active');
+  });
+});
+
+function toggleConsejo(btn){
+  const open=btn.getAttribute('aria-expanded')==='true';
+  btn.setAttribute('aria-expanded',String(!open));
+  btn.nextElementSibling.classList.toggle('open',!open);
+}
+
+function updateProgress(){
+  const all=document.querySelectorAll('.check-input');
+  const done=[...all].filter(c=>c.checked).length;
+  const pct=Math.round((done/all.length)*100);
+  document.getElementById('pb').style.width=pct+'%';
+  document.getElementById('pb-label').textContent=done+' / '+all.length+' completadas';
+  document.getElementById('pb-wrap').setAttribute('aria-valuenow',pct);
+}
+
+function resetChecklist(){
+  document.querySelectorAll('.check-input').forEach(c=>c.checked=false);
+  updateProgress();
+}
+
+
+// ── QUIZ LOGIC ──────────────────────────────────────────
+const CORRECT_ANS = {q1:'b',q2:'c',q3:'c',q4:'b',q5:'b',q6:'b',q7:'c',q8:'b'};
+const STEP_LABELS = ['Paso 1 de 3 — Datos personales','Paso 2 de 3 — Cuestionario','Paso 3 de 3 — Confirmar y enviar'];
+const STEP_PCT = [33,66,100];
+let currentStep = 1;
+
+function showStep(n){
+  document.querySelectorAll('.form-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('step-'+n).classList.add('active');
+  document.getElementById('step-label').textContent = STEP_LABELS[n-1];
+  document.getElementById('quiz-pb').style.width = STEP_PCT[n-1]+'%';
+  document.getElementById('quiz-pb').parentElement.setAttribute('aria-valuenow',STEP_PCT[n-1]);
+  currentStep = n;
+  window.scrollTo({top:document.getElementById('cuestionario').offsetTop - 80, behavior:'smooth'});
+}
+
+function validateStep1(){
+  let ok = true;
+  const fields = [
+    {id:'f-nombre',inp:'inp-nombre',test:v=>v.trim().length>=2},
+    {id:'f-apellido',inp:'inp-apellido',test:v=>v.trim().length>=2},
+    {id:'f-correo',inp:'inp-correo',test:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())},
+  ];
+  fields.forEach(f=>{
+    const el=document.getElementById(f.inp);
+    const wrap=document.getElementById(f.id);
+    if(!f.test(el.value)){wrap.classList.add('invalid');ok=false;}
+    else{wrap.classList.remove('invalid');}
+  });
+  return ok;
+}
+
+function validateStep2(){
+  const required=['q1','q2','q3','q4','q5','q6','q7','q8'];
+  for(const n of required){
+    const sel=document.querySelector('input[name="'+n+'"]:checked');
+    if(!sel){
+      alert('Por favor responde todas las preguntas objetivas (1-8) antes de continuar.');
+      return false;
+    }
+  }
+  return true;
+}
+
+function nextStep(from){
+  if(from===1 && !validateStep1()) return;
+  if(from===2 && !validateStep2()) return;
+  if(from===2) buildReview();
+  showStep(from+1);
+}
+
+function prevStep(from){showStep(from-1);}
+
+function buildReview(){
+  const nombre = document.getElementById('inp-nombre').value.trim();
+  const apellido = document.getElementById('inp-apellido').value.trim();
+  const correo = document.getElementById('inp-correo').value.trim();
+  const seccion = document.getElementById('inp-seccion').value.trim();
+  const div = document.getElementById('review-data');
+  div.innerHTML = `
+    <div style="display:flex;gap:.5rem"><strong style="min-width:90px">Nombre:</strong><span>${nombre} ${apellido}</span></div>
+    <div style="display:flex;gap:.5rem"><strong style="min-width:90px">Correo:</strong><span>${correo}</span></div>
+    ${seccion?`<div style="display:flex;gap:.5rem"><strong style="min-width:90px">Sección:</strong><span>${seccion}</span></div>`:''}
+  `;
+  // Score preview
+  let score=0;
+  Object.entries(CORRECT_ANS).forEach(([q,ans])=>{
+    const sel=document.querySelector('input[name="'+q+'"]:checked');
+    if(sel&&sel.value===ans) score++;
+  });
+  document.getElementById('quiz-score-preview').innerHTML = `Puntuación preliminar (preguntas objetivas): <strong style="color:var(--color-primary)">${score} / 8</strong>`;
+}
+
+function getOptionText(name, val){
+  const lbl = document.querySelector('input[name="'+name+'"][value="'+val+'"]');
+  return lbl ? lbl.parentElement.textContent.trim() : val;
+}
+
+function submitForm(){
+  const btn = document.getElementById('btn-enviar');
+  btn.disabled = true;
+  btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin .8s linear infinite"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Enviando...';
+
+  const nombre = document.getElementById('inp-nombre').value.trim();
+  const apellido = document.getElementById('inp-apellido').value.trim();
+  const correo = document.getElementById('inp-correo').value.trim();
+  const seccion = document.getElementById('inp-seccion').value.trim();
+
+  let score=0;
+  let answersText='';
+  for(let i=1;i<=8;i++){
+    const q='q'+i;
+    const sel=document.querySelector('input[name="'+q+'"]:checked');
+    const chosen = sel ? sel.value : '(sin responder)';
+    const chosenText = sel ? getOptionText(q, chosen) : '(sin responder)';
+    const isCorrect = chosen === CORRECT_ANS[q];
+    if(isCorrect) score++;
+    answersText += `P${i}: ${chosenText} — ${isCorrect?'✓ Correcta':'✗ Incorrecta (correcta: opción '+CORRECT_ANS[q]+')'}\n`;
+  }
+  const q9 = document.getElementById('q9').value.trim() || '(sin respuesta)';
+  const q10 = document.getElementById('q10').value.trim() || '(sin respuesta)';
+
+  const body = encodeURIComponent(
+    `CUESTIONARIO DE TÉCNICAS DE FONDOS\n` +
+    `================================\n` +
+    `Estudiante: ${nombre} ${apellido}\n` +
+    `Correo: ${correo}\n` +
+    `Sección: ${seccion||'—'}\n\n` +
+    `RESPUESTAS OBJETIVAS (${score}/8):\n` +
+    answersText +
+    `\nP9 (abierta): ${q9}\n\n` +
+    `P10 (abierta): ${q10}\n\n` +
+    `Enviado el: ${new Date().toLocaleString('es-PE')}`
+  );
+
+  const subject = encodeURIComponent(`Cuestionario Fondos — ${nombre} ${apellido} | Puntaje: ${score}/8`);
+  const mailtoLink = `mailto:mquiroz@idc.edu.pe?subject=${subject}&body=${body}&cc=${encodeURIComponent(correo)}`;
+
+  // Open mailto — works in any device/browser without a backend
+  window.location.href = mailtoLink;
+
+  // Show success after short delay
+  setTimeout(()=>{
+    document.getElementById('step-3').classList.remove('active');
+    const ss = document.getElementById('success-state');
+    ss.style.display='block';
+    document.getElementById('final-score').textContent = score;
+  }, 800);
+}
+
+function resetQuiz(){
+  document.getElementById('success-state').style.display='none';
+  document.getElementById('inp-nombre').value='';
+  document.getElementById('inp-apellido').value='';
+  document.getElementById('inp-correo').value='';
+  document.getElementById('inp-seccion').value='';
+  document.querySelectorAll('.form-field').forEach(f=>f.classList.remove('invalid'));
+  document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+  document.getElementById('q9').value='';
+  document.getElementById('q10').value='';
+  showStep(1);
+}
+
+// spin keyframe
+const spinStyle=document.createElement('style');
+spinStyle.textContent='@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(spinStyle);
+
+lucide.createIcons();
+</script>
+</body>
+</html>
